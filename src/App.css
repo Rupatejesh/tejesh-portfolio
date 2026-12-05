@@ -3031,9 +3031,10 @@ button:focus-visible {
   }
 
   .launch-mascot {
-    right: 4px;
+    left: 4px;
     bottom: 4px;
     transform: scale(0.42);
+    transform-origin: bottom left;
   }
 
   .launch-intro {
@@ -4583,11 +4584,10 @@ button:focus-visible {
 @media (max-width: 800px) {
   .launch-mascot {
     display: block;
-    right: 12px;
+    left: 12px;
     bottom: 12px;
-    left: auto;
     transform: scale(0.62);
-    transform-origin: bottom right;
+    transform-origin: bottom left;
   }
 
   .curtain-panel {
@@ -4760,14 +4760,89 @@ button:focus-visible {
   border: 0;
 }
 
-.music-player {
-  display: block;
-  width: 100%;
-  max-width: 420px;
-  height: 44px;
-  margin-top: 18px;
-  border-radius: 24px;
-  accent-color: #59bce9;
+.music-card-toggle {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.background-music-control {
+  position: fixed;
+  z-index: 40;
+  right: 22px;
+  bottom: 20px;
+  display: flex;
+  max-width: calc(100vw - 32px);
+  align-items: center;
+  gap: 12px;
+  padding: 7px 12px 7px 7px;
+  border: 1px solid rgba(147, 205, 236, 0.34);
+  border-radius: 999px;
+  background: rgba(5, 20, 38, 0.94);
+  box-shadow: 0 12px 32px rgba(0, 7, 17, 0.34);
+  backdrop-filter: blur(14px);
+}
+
+.background-music-toggle {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 999px;
+  color: #07192c;
+  background: linear-gradient(115deg, #c8efff, #69c5eb);
+  cursor: pointer;
+  font: 800 13px 'DM Sans', sans-serif;
+  white-space: nowrap;
+}
+
+.background-music-toggle:hover {
+  background: linear-gradient(115deg, #e1f7ff, #8bd6f4);
+}
+
+.background-music-track {
+  color: #c3d9eb;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.background-music-error {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  max-width: min(280px, calc(100vw - 32px));
+  padding: 10px 13px;
+  border: 1px solid rgba(255, 139, 151, 0.45);
+  border-radius: 12px;
+  color: #ffe4e8;
+  background: #351925;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+@media (max-width: 600px) {
+  .background-music-control {
+    right: 12px;
+    bottom: 12px;
+    gap: 7px;
+    padding-right: 9px;
+  }
+
+  .background-music-track {
+    display: none;
+  }
+
+  .background-music-toggle {
+    min-height: 40px;
+    padding: 0 13px;
+  }
 }
 
 @keyframes moggu-shimmer {

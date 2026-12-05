@@ -6,6 +6,8 @@ import {
   ArrowUpRight,
   Code,
   Layers3,
+  Pause,
+  Play,
   Sparkles,
   Menu,
 } from "lucide-react";
@@ -101,8 +103,38 @@ export default function App() {
   const [curtainDone, setCurtainDone] = useState(false);
   const [crayonBursts, setCrayonBursts] = useState([]);
   const crayonBurstId = useRef(0);
+  const backgroundMusicRef = useRef(null);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const [musicError, setMusicError] = useState("");
   const [contactStatus, setContactStatus] = useState("idle");
   const [contactMessage, setContactMessage] = useState("");
+
+  async function toggleBackgroundMusic() {
+    const audio = backgroundMusicRef.current;
+    if (!audio) {
+      console.error("Background music player is unavailable.");
+      setMusicError("The music player is unavailable.");
+      return;
+    }
+
+    if (audio.paused) {
+      try {
+        await audio.play();
+        setMusicError("");
+      } catch (error) {
+        console.error("Background music could not start:", error);
+        setMusicError("Music could not start. Press play to try again.");
+      }
+    } else {
+      audio.pause();
+    }
+  }
+
+  function handleBackgroundMusicError(event) {
+    console.error("Background music failed to load:", event.currentTarget.error);
+    setMusicPlaying(false);
+    setMusicError("Tejesh's song could not be loaded.");
+  }
 
   function handleCrayonClick(event) {
     if (!(event.target instanceof Element)) {
@@ -171,6 +203,34 @@ export default function App() {
       onClick={handleCrayonClick}
     >
       <Atmosphere />
+      <audio
+        ref={backgroundMusicRef}
+        src="/audio/tejesh-song.mpeg"
+        preload="none"
+        loop
+        aria-hidden="true"
+        tabIndex={-1}
+        onPlay={() => {
+          setMusicPlaying(true);
+          setMusicError("");
+        }}
+        onPause={() => setMusicPlaying(false)}
+        onError={handleBackgroundMusicError}
+      />
+      <div className="background-music-control" role="group" aria-label="Portfolio background music controls">
+        <button
+          type="button"
+          className="background-music-toggle"
+          aria-pressed={musicPlaying}
+          aria-label={musicPlaying ? "Pause background music" : "Play background music"}
+          onClick={toggleBackgroundMusic}
+        >
+          {musicPlaying ? <Pause size={17} /> : <Play size={17} />}
+          <span>{musicPlaying ? "Pause music" : "Play music"}</span>
+        </button>
+        <span className="background-music-track">TEJESH'S SONG</span>
+        {musicError && <span className="background-music-error" role="status">{musicError}</span>}
+      </div>
       {hasLaunched && (
         <div className="moggu-sides" aria-hidden="true">
           <MogguVine side="left" />
@@ -1101,15 +1161,15 @@ export default function App() {
             <span className="creative-icon">🎵</span>
             <h3>Music & Creativity</h3>
             <p>Listen to a song from my own creative journey.</p>
-            <audio
-              className="music-player"
-              controls
-              preload="metadata"
-              aria-label="Play Tejesh's song"
+            <button
+              type="button"
+              className="creative-card-link music-card-toggle"
+              aria-pressed={musicPlaying}
+              onClick={toggleBackgroundMusic}
             >
-              <source src="/audio/tejesh-song.mpeg" type="audio/mpeg" />
-              Your browser does not support audio playback.
-            </audio>
+              {musicPlaying ? "Pause my song" : "Play my song"}
+              {musicPlaying ? <Pause size={15} /> : <Play size={15} />}
+            </button>
           </article>
 
           <article className="creative-card">
