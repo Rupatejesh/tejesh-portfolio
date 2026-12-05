@@ -229,7 +229,7 @@ export default function App() {
             ))}
           </div>
           <div className="launch-content">
-            <p className="launch-greeting" lang="te">జోహార్ · నమస్కారం</p>
+            <p className="launch-greeting" lang="te">జోరా · నమస్కారం</p>
             <span className="launch-eyebrow">ALLURI SITA RAMA RAJU DISTRICT · ITDA PADERU</span>
             <p className="launch-intro">A JOURNEY OF LEARNING, SERVICE & POSSIBILITY</p>
             <h1 id="launch-title">TEJESH<span>.</span></h1>
@@ -256,7 +256,10 @@ export default function App() {
           </div>
           <div className="launch-mascot" aria-hidden="true">
             <span className="mascot-wave-arm"><i /></span>
-            <span className="mascot-head"><i /><i /></span>
+            <span className="mascot-head">
+              <span className="mascot-hair" />
+              <i /><i />
+            </span>
             <span className="mascot-body"><i>✦</i></span>
             <span className="mascot-leg mascot-leg-left" />
             <span className="mascot-leg mascot-leg-right" />

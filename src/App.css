@@ -3030,6 +3030,12 @@ button:focus-visible {
     padding: 30px 23px;
   }
 
+  .launch-mascot {
+    right: 4px;
+    bottom: 4px;
+    transform: scale(0.42);
+  }
+
   .launch-intro {
     margin-top: 30px;
     font-size: 9px;
@@ -4425,6 +4431,7 @@ button:focus-visible {
 .mascot-head::before,
 .mascot-head::after {
   position: absolute;
+  z-index: 2;
   top: 20px;
   width: 5px;
   height: 7px;
@@ -4436,8 +4443,44 @@ button:focus-visible {
 .mascot-head::before { left: 11px; }
 .mascot-head::after { right: 11px; }
 
+.mascot-hair {
+  position: absolute;
+  z-index: 1;
+  top: -7px;
+  left: 1px;
+  width: 44px;
+  height: 26px;
+  background: linear-gradient(145deg, #101a28 8%, #344157 38%, #111a28 72%, #253247);
+  clip-path: polygon(0 63%, 6% 30%, 21% 10%, 38% 3%, 55% 9%, 72% 0, 93% 17%, 100% 43%, 93% 62%, 74% 54%, 61% 38%, 48% 80%, 33% 51%, 17% 90%, 7% 78%);
+}
+
+.mascot-hair::before,
+.mascot-hair::after {
+  position: absolute;
+  content: "";
+}
+
+.mascot-hair::before {
+  top: 10px;
+  left: 3px;
+  width: 9px;
+  height: 14px;
+  background: linear-gradient(90deg, #101a28, #28354a);
+  clip-path: polygon(0 0, 100% 0, 82% 100%, 28% 80%);
+}
+
+.mascot-hair::after {
+  top: 6px;
+  left: 17px;
+  width: 23px;
+  height: 14px;
+  background: linear-gradient(145deg, #3a485e, #182334 62%);
+  clip-path: polygon(0 0, 100% 9%, 92% 100%, 62% 65%, 42% 100%, 26% 48%, 0 75%);
+}
+
 .mascot-head i {
   position: absolute;
+  z-index: 2;
   bottom: 7px;
   left: 17px;
   width: 13px;
@@ -4539,7 +4582,12 @@ button:focus-visible {
 
 @media (max-width: 800px) {
   .launch-mascot {
-    display: none;
+    display: block;
+    right: 12px;
+    bottom: 12px;
+    left: auto;
+    transform: scale(0.62);
+    transform-origin: bottom right;
   }
 
   .curtain-panel {
